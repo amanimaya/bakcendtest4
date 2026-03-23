@@ -11,6 +11,7 @@ const productsSchema = new mongoose.Schema({
     type: Number,
     required: true
   }
+
 });
 
 //exportingproductmodel

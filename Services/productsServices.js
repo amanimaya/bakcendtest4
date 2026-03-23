@@ -32,6 +32,11 @@ const putchproduct=async(id,jsonproduct)=>{
   return await Product.findByIdAndUpdate(id,jsonproduct);
 }
 
+//service to return only products where price >100
+const expensiveProdut=async()=>
+{
+ return await Product.find({price:{$gt:100}})
+}
 //exportindproductsfunctions
 module.exports = {
   createProduct,
@@ -39,6 +44,7 @@ module.exports = {
   getproductbyid,
   deleteproduct,
    putproduct,
-   putchproduct
+   putchproduct,
+   expensiveProdut
 
 };

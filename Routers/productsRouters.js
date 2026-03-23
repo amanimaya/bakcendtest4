@@ -17,6 +17,8 @@ router.put("/:id",controller.putchcontroller);
 router.patch("/:id",controller.putchcontroller);
 //getproductbyidrouter
 router.get("/:id",controller.getbyidcontroller)
+//getexpensiveProductrouter
+router.get("/expensive",controller.expensiveCotroller)
 
 //exportingtherouter
 module.exports = router;

@@ -45,7 +45,7 @@ const putcontroller=async(req,res)=>{
         res.status(400).send("somethingmessing")
         return
     }
-    const check=await services.putproduct(is,json)
+    const check=await services.putproduct(id,json)
     if(!check)
     {
         res.status(404).send("notfound")
@@ -80,7 +80,24 @@ const putchcontroller=async(req,res)=>{
     }
     res.status(200).send("updated") 
 }
+//expensive product controller
+const expensiveCotroller=async(req,res)=>
+{
+ try{
+    const products =await services.expensiveProdut();
+    if(!products)
+    {
+       return res.status(200).send("no product with price greater then 100")
+    }
 
+    return res.status(200).json(products);
+
+
+ }catch(err)
+ {
+    res.status(500).send(err.message);
+ }
+}
 //exportingthecontrollers
 
 module.exports = {
@@ -89,7 +106,8 @@ module.exports = {
   getbyidcontroller,
   putcontroller,
   deletecontroller,
-  putchcontroller
+  putchcontroller,
+  expensiveCotroller
 
 
 };
